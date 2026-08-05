@@ -72,22 +72,101 @@ namespace CatalogoProductosAPI.Controllers
         }
 
 
+
+
+        [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, [FromBody] Product product)
+        {
+            if (id != product.Id)
+            {
+                _logger.LogWarning(
+                    "Intento de actualización fallido: El id de la URL ({UrlId}) no coincide con el id del cuerpo ({BodyId}).",
+                    id, product.Id);
+
+                return BadRequest(new
+                {
+                    message = "El ID de la URL debe coincidir con el ID del producto."
+                });
+            }
+
+            try
+            {
+                var existingProduct = await _service.GetByIdAsync(id);
+
+                if (existingProduct == null)
+                {
+                    _logger.LogWarning(
+                        "Intento de actualizar un producto inexistente. Id: {Id}",
+                        id);
+
+                    return NotFound(new
+                    {
+                        message = $"No existe un producto con Id = {id}."
+                    });
+                }
+
+                var updatedProduct = await _service.UpdateAsync(product);
+
+                if (updatedProduct is null)
+                {
+                    _logger.LogWarning(
+                        "Intento de actualizar un producto inexistente. Id: {Id}",
+                        id);
+
+                    return NotFound(new
+                    {
+                        message = $"No existe un producto con Id = {id}."
+                    });
+                }
+
+                _logger.LogInformation(
+                    "Producto actualizado correctamente. Id: {Id}",
+                    updatedProduct.Id);
+
+                return Ok(updatedProduct);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(
+                    ex,
+                    "Error al actualizar el producto con Id {Id}",
+                    id);
+
+                return StatusCode(500, new
+                {
+                    message = "Ocurrió un error interno al actualizar el producto."
+                });
+            }
+        }
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            
-            var product = await _service.GetByIdAsync(id);
-
-            if (product == null)
+            try
             {
-                return NotFound(); 
+                var product = await _service.GetByIdAsync(id);
+
+                if (product == null)
+                {
+                    _logger.LogWarning("Intento de eliminar un producto inexistente. Id: {Id}", id);
+                    return NotFound(new { message = $"No existe un producto con Id = {id}." });
+                }
+
+                await _service.DeleteAsync(id);
+
+                _logger.LogInformation("Producto eliminado correctamente. Id: {Id}", id);
+
+                return NoContent();
             }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error al eliminar el producto con Id {Id}", id);
 
-            
-            await _service.DeleteAsync(id);
-
-            
-            return NoContent();
+                return StatusCode(500, new
+                {
+                    message = "Ocurrió un error interno al eliminar el producto."
+                });
+            }
         }
 
         [HttpGet("search")]

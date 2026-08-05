@@ -20,14 +20,13 @@ El proyecto sigue una **Arquitectura en 3 Capas (N-Tier)** para mantener un bajo
 
 Modelo entidad relación
 
-```mermaid
 erDiagram
     PRODUCT {
         int Id PK
         nvarchar(100) Name
         nvarchar(250) Description
         nvarchar(50) Category
-        int Status
+        bit Status
         datetime2 Timestamp
     }
 
@@ -53,7 +52,7 @@ Porfavor abrir el archivo appsettings.json y verificar que la cadena de conexió
 
 
 "ConnectionStrings": {
-  "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=CatalogoProductosDB;Trusted_Connection=True;MultipleActiveResultSets=true"
+  "DefaultConnection": "Server=JEISON\\SQLEXPRESS;Database=CatalogoProductosDB;Trusted_Connection=True;TrustServerCertificate=True;"
 }
 
 Aplicar las Migraciones desde connsola de paquetes

@@ -9,10 +9,6 @@ namespace CatalogoProductosAPI.Services
         private readonly IProductRepository _repository;
         private readonly ILogger<ProductService> _logger;
 
-        public ProductService(IProductRepository repository)
-        {
-            _repository = repository;
-        }
 
         public async Task<IEnumerable<Product>> GetAllAsync()
         {

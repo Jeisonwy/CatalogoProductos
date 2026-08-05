@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "67050c88-b1bb-4174-bf37-707c27056e44",
-    "name": "CatalogoProductosAPI",
+    "_postman_id": "67870485-204a-41aa-854f-62f36cf5e328",
+    "name": "CatalogoProductosAPI v2",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "54351361",
-    "_collection_link": "https://go.postman.co/collection/54351361-67050c88-b1bb-4174-bf37-707c27056e44?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/54351361-67870485-204a-41aa-854f-62f36cf5e328?source=collection_link"
   },
   "item": [
     {
@@ -39,7 +39,7 @@
                       "variable": [
                         {
                           "key": "id",
-                          "value": "8381"
+                          "value": "2559"
                         }
                       ]
                     }
@@ -68,7 +68,7 @@
                           "variable": [
                             {
                               "key": "id",
-                              "value": "8381"
+                              "value": "2559"
                             }
                           ]
                         }
@@ -83,7 +83,93 @@
                         }
                       ],
                       "cookie": [],
-                      "body": "{\n  \"category\": \"string\",\n  \"name\": \"string\",\n  \"id\": 3729,\n  \"description\": \"string\",\n  \"status\": false,\n  \"timestamp\": \"1967-09-06T12:04:11.339Z\"\n}"
+                      "body": "{\n  \"category\": \"str\",\n  \"name\": \"string\",\n  \"id\": 9936,\n  \"description\": \"string\",\n  \"status\": true,\n  \"timestamp\": \"1950-05-31T00:38:11.174Z\"\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "/api/Products/:id",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"category\": \"str\",\n  \"name\": \"string\",\n  \"id\": 9936,\n  \"description\": \"string\",\n  \"status\": true,\n  \"timestamp\": \"1950-05-31T00:38:11.174Z\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/api/Products/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "api",
+                        "Products",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2559"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"category\": \"str\",\n  \"name\": \"string\",\n  \"id\": 9936,\n  \"description\": \"string\",\n  \"status\": true,\n  \"timestamp\": \"1950-05-31T00:38:11.174Z\"\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/api/Products/:id",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "api",
+                            "Products",
+                            ":id"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "2559"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": ""
                     }
                   ]
                 },
@@ -105,7 +191,7 @@
                       "variable": [
                         {
                           "key": "id",
-                          "value": "8381"
+                          "value": "2559"
                         }
                       ]
                     }
@@ -129,7 +215,7 @@
                           "variable": [
                             {
                               "key": "id",
-                              "value": "8381"
+                              "value": "2559"
                             }
                           ]
                         }
@@ -231,7 +317,7 @@
                         }
                       ],
                       "cookie": [],
-                      "body": "[\n  {\n    \"category\": \"string\",\n    \"name\": \"string\",\n    \"id\": 2801,\n    \"description\": \"string\",\n    \"status\": true,\n    \"timestamp\": \"1992-03-29T21:29:48.258Z\"\n  },\n  {\n    \"category\": \"string\",\n    \"name\": \"string\",\n    \"id\": 9462,\n    \"description\": \"string\",\n    \"status\": false,\n    \"timestamp\": \"1986-05-01T19:19:22.256Z\"\n  }\n]"
+                      "body": "[\n  {\n    \"category\": \"string\",\n    \"name\": \"string\",\n    \"id\": 273,\n    \"description\": \"string\",\n    \"status\": true,\n    \"timestamp\": \"2026-04-12T14:23:43.083Z\"\n  },\n  {\n    \"category\": \"string\",\n    \"name\": \"string\",\n    \"id\": 2653,\n    \"description\": \"string\",\n    \"status\": false,\n    \"timestamp\": \"1954-07-06T08:12:29.052Z\"\n  }\n]"
                     }
                   ]
                 }
@@ -290,7 +376,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "[\n  {\n    \"category\": \"string\",\n    \"name\": \"string\",\n    \"id\": 2801,\n    \"description\": \"string\",\n    \"status\": true,\n    \"timestamp\": \"1992-03-29T21:29:48.258Z\"\n  },\n  {\n    \"category\": \"string\",\n    \"name\": \"string\",\n    \"id\": 9462,\n    \"description\": \"string\",\n    \"status\": false,\n    \"timestamp\": \"1986-05-01T19:19:22.256Z\"\n  }\n]"
+                  "body": "[\n  {\n    \"category\": \"string\",\n    \"name\": \"string\",\n    \"id\": 273,\n    \"description\": \"string\",\n    \"status\": true,\n    \"timestamp\": \"2026-04-12T14:23:43.083Z\"\n  },\n  {\n    \"category\": \"string\",\n    \"name\": \"string\",\n    \"id\": 2653,\n    \"description\": \"string\",\n    \"status\": false,\n    \"timestamp\": \"1954-07-06T08:12:29.052Z\"\n  }\n]"
                 }
               ]
             },
@@ -310,7 +396,7 @@
                 ],
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"name\": \"Laptop\",\n  \"category\": \"Electronicos\",\n  \"description\": \"PC GAMER\",\n  \"status\": true,\n  \"timestamp\": \"2023-10-25T00:00:00\"\n}",
+                  "raw": "{\n  \"category\": \"str\",\n  \"name\": \"string\",\n  \"id\": 9936,\n  \"description\": \"string\",\n  \"status\": true,\n  \"timestamp\": \"1950-05-31T00:38:11.174Z\"\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -346,7 +432,7 @@
                     ],
                     "body": {
                       "mode": "raw",
-                      "raw": "{\n  \"category\": \"string\",\n  \"name\": \"string\",\n  \"id\": 3729,\n  \"description\": \"string\",\n  \"status\": false,\n  \"timestamp\": \"1967-09-06T12:04:11.339Z\"\n}",
+                      "raw": "{\n  \"category\": \"str\",\n  \"name\": \"string\",\n  \"id\": 9936,\n  \"description\": \"string\",\n  \"status\": true,\n  \"timestamp\": \"1950-05-31T00:38:11.174Z\"\n}",
                       "options": {
                         "raw": {
                           "headerFamily": "json",
@@ -375,7 +461,7 @@
                     }
                   ],
                   "cookie": [],
-                  "body": "{\n  \"category\": \"string\",\n  \"name\": \"string\",\n  \"id\": 3729,\n  \"description\": \"string\",\n  \"status\": false,\n  \"timestamp\": \"1967-09-06T12:04:11.339Z\"\n}"
+                  "body": "{\n  \"category\": \"str\",\n  \"name\": \"string\",\n  \"id\": 9936,\n  \"description\": \"string\",\n  \"status\": true,\n  \"timestamp\": \"1950-05-31T00:38:11.174Z\"\n}"
                 }
               ]
             }
