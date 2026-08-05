@@ -1,0 +1,10 @@
+# Directorios de compilación
+bin/
+obj/
+
+# Archivos de usuario de Visual Studio
+*.user
+.vs/
+
+# Variables de entorno / configuraciones locales sensibles
+appsettings.Development.json
