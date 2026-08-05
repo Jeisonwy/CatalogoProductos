@@ -156,3 +156,8 @@ C:\Users\jeiso\source\repos\CatalogoProductosAPI\CatalogoProductosAPI\bin\Debug\
 C:\Users\jeiso\source\repos\CatalogoProductosAPI\CatalogoProductosAPI\bin\Debug\net10.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\jeiso\source\repos\CatalogoProductosAPI\CatalogoProductosAPI\bin\Debug\net10.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
 C:\Users\jeiso\source\repos\CatalogoProductosAPI\CatalogoProductosAPI\bin\Debug\net10.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.resources.dll
+C:\Users\jeiso\source\repos\CatalogoProductosAPI\CatalogoProductosAPI\obj\Debug\net10.0\CatalogoProductosAPI.sourcelink.json
+C:\Users\jeiso\source\repos\CatalogoProductosAPI\CatalogoProductosAPI\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Users\jeiso\source\repos\CatalogoProductosAPI\CatalogoProductosAPI\bin\Debug\net10.0\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\jeiso\source\repos\CatalogoProductosAPI\CatalogoProductosAPI\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\jeiso\source\repos\CatalogoProductosAPI\CatalogoProductosAPI\bin\Debug\net10.0\Swashbuckle.AspNetCore.SwaggerUI.dll

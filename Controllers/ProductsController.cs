@@ -14,5 +14,62 @@ namespace CatalogoProductosAPI.Controllers
         {
             _service = service;
         }
+
+
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<Product>>> GetAll()
+        {
+            var products = await _service.GetAllAsync();
+
+            return Ok(products);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<Product>> GetById(int id)
+        {
+            var product = await _service.GetByIdAsync(id);
+
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(product);
+
+
+
+        }
+
+        [HttpPost]
+        public async Task<ActionResult<Product>> Create(Product product)
+        {
+            var createdProduct = await _service.CreateAsync(product);
+
+            return CreatedAtAction(
+                nameof(GetById),
+                new { id = createdProduct.Id },
+                createdProduct);
+        }
+
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            
+            var product = await _service.GetByIdAsync(id);
+
+            if (product == null)
+            {
+                return NotFound(); 
+            }
+
+            
+            await _service.DeleteAsync(id);
+
+            
+            return NoContent();
+        }
     }
+
+
 }
