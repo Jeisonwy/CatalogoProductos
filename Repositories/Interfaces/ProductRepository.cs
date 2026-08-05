@@ -60,5 +60,35 @@ namespace CatalogoProductosAPI.Repositories
 
             return true;
         }
+
+        public async Task<IEnumerable<Product>> SearchAsync(string? name, string? category, string? sortBy)
+        {
+            
+            var query = _context.Products.AsQueryable();
+
+            
+            if (!string.IsNullOrWhiteSpace(name))
+            {
+                query = query.Where(p => p.Name.Contains(name));
+            }
+
+            if (!string.IsNullOrWhiteSpace(category))
+            {
+                query = query.Where(p => p.Category == category);
+            }
+
+            
+            query = sortBy?.ToLower() switch
+            {
+                "name" => query.OrderBy(p => p.Name),
+                "date" => query.OrderByDescending(p => p.Timestamp),
+                _ => query.OrderByDescending(p => p.Id) 
+            };
+
+            
+            return await query.ToListAsync();
+        }
     }
+
+
 }

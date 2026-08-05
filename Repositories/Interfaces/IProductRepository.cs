@@ -13,5 +13,7 @@ namespace CatalogoProductosAPI.Repositories.Interfaces
         Task<Product?> UpdateAsync(Product product);
 
         Task<bool> DeleteAsync(int id);
+
+        Task<IEnumerable<Product>> SearchAsync(string? name, string? category, string? sortBy);
     }
 }

@@ -1,6 +1,8 @@
 ﻿using CatalogoProductosAPI.Models;
+using CatalogoProductosAPI.Services;
 using CatalogoProductosAPI.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
 
 namespace CatalogoProductosAPI.Controllers
 {
@@ -9,10 +11,12 @@ namespace CatalogoProductosAPI.Controllers
     public class ProductsController : ControllerBase
     {
         private readonly IProductService _service;
+        private readonly ILogger<ProductsController> _logger;
 
-        public ProductsController(IProductService service)
+        public ProductsController(IProductService service, ILogger<ProductsController> logger)
         {
             _service = service;
+            _logger = logger; 
         }
 
 
@@ -69,7 +73,34 @@ namespace CatalogoProductosAPI.Controllers
             
             return NoContent();
         }
-    }
+
+        [HttpGet("search")]
+        public async Task<ActionResult<IEnumerable<Product>>> Search(
+                    [FromQuery] string? name,
+                    [FromQuery] string? category,
+                    [FromQuery] string? sortBy)
+        {
+            try
+            {
+                // CAMBIO: Ahora usamos _service en lugar de _productService para que coincida con tu variable
+                var products = await _service.SearchProductsAsync(name, category, sortBy);
+
+                if (!products.Any())
+                {
+                    return Ok(new List<Product>());
+                }
+
+                return Ok(products);
+            }
+            catch (Exception ex)
+            {
+                // Ahora _logger sí existe y funciona correctamente
+                _logger.LogError(ex, "Error crítico al buscar productos con los parámetros name: {Name}, category: {Category}", name, category);
+                return StatusCode(500, "Ocurrió un error interno en el servidor. Por favor, intente más tarde.");
+            }
+        }
+    
+}
 
 
 }
