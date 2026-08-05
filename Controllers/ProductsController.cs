@@ -45,14 +45,30 @@ namespace CatalogoProductosAPI.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<Product>> Create(Product product)
+        public async Task<ActionResult<Product>> Create([FromBody] Product product)
         {
-            var createdProduct = await _service.CreateAsync(product);
+            if (product.Id > 0)
+            {
+                _logger.LogWarning("Intento de creación fallido: El usuario envió un ID ({Id}).", product.Id);
+                return BadRequest(new { message = "No debes enviar el campo 'Id' al crear un nuevo producto. El sistema lo genera automáticamente." });
+            }
 
-            return CreatedAtAction(
-                nameof(GetById),
-                new { id = createdProduct.Id },
-                createdProduct);
+            try
+            {
+                var createdProduct = await _service.CreateAsync(product);
+
+                return CreatedAtAction(
+                    nameof(GetById),
+                    new { id = createdProduct.Id },
+                    createdProduct);
+            }
+            catch (Exception ex)
+            {
+
+                _logger.LogError(ex, "Error al intentar crear el producto: {ProductName}", product.Name);
+
+                return StatusCode(500, new { message = "Ocurrió un error interno en el servidor al guardar el producto. Por favor, intente más tarde." });
+            }
         }
 
 
@@ -82,7 +98,7 @@ namespace CatalogoProductosAPI.Controllers
         {
             try
             {
-                // CAMBIO: Ahora usamos _service en lugar de _productService para que coincida con tu variable
+                
                 var products = await _service.SearchProductsAsync(name, category, sortBy);
 
                 if (!products.Any())
@@ -94,7 +110,7 @@ namespace CatalogoProductosAPI.Controllers
             }
             catch (Exception ex)
             {
-                // Ahora _logger sí existe y funciona correctamente
+                
                 _logger.LogError(ex, "Error crítico al buscar productos con los parámetros name: {Name}, category: {Category}", name, category);
                 return StatusCode(500, "Ocurrió un error interno en el servidor. Por favor, intente más tarde.");
             }
